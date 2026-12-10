@@ -1,0 +1,98 @@
+{
+  "project": "The Lost & Found Detective",
+  "collections": {
+    "users": {
+      "documentId": "userId",
+      "fields": {
+        "userId": "string",
+        "name": "string",
+        "email": "string",
+        "role": "student | admin",
+        "createdAt": "iso-timestamp"
+      }
+    },
+    "items": {
+      "documentId": "itemId",
+      "fields": {
+        "itemId": "string",
+        "reportType": "lost | found",
+        "itemName": "string",
+        "description": "string (public redacted)",
+        "imageUrl": "string | null",
+        "category": "string",
+        "color": "string",
+        "location": "string",
+        "timestamp": "iso-timestamp",
+        "userId": "string",
+        "status": "open | matched | recovered | closed",
+        "createdAt": "iso-timestamp"
+      },
+      "subcollections": {
+        "private": {
+          "documentId": "details",
+          "fields": {
+            "privateDetails": "string (owner and admin only)"
+          }
+        }
+      }
+    },
+    "matches": {
+      "documentId": "matchId",
+      "fields": {
+        "matchId": "string",
+        "lostItemId": "string",
+        "foundItemId": "string",
+        "matchScore": "integer (0..100)",
+        "scoringMethod": "gemini | attribute_rule",
+        "matchReasons": "string[]",
+        "suggestedQuestions": "string[]",
+        "verificationStatus": "unverified | pending_review | approved | rejected | dismissed",
+        "createdAt": "iso-timestamp",
+        "updatedAt": "iso-timestamp"
+      }
+    },
+    "verifications": {
+      "documentId": "verificationId",
+      "fields": {
+        "verificationId": "string",
+        "matchId": "string",
+        "claimantUserId": "string",
+        "questions": "string[]",
+        "answers": "string[] (claimant and admin only)",
+        "additionalProof": "string",
+        "status": "pending_review | approved | rejected",
+        "reviewerId": "string | null",
+        "reviewerNotes": "string | null",
+        "createdAt": "iso-timestamp",
+        "reviewedAt": "iso-timestamp | null"
+      }
+    },
+    "recoveries": {
+      "documentId": "recoveryId",
+      "fields": {
+        "recoveryId": "string",
+        "matchId": "string",
+        "approvedBy": "string",
+        "recoveryStatus": "approved_for_pickup | recovered | rejected",
+        "handoverLocation": "string",
+        "handoverNotes": "string",
+        "recoveredAt": "iso-timestamp"
+      }
+    },
+    "notifications": {
+      "documentId": "notificationId",
+      "fields": {
+        "notificationId": "string",
+        "userId": "string",
+        "type": "match_found | verification_submitted | verification_approved | verification_rejected | item_recovered",
+        "title": "string",
+        "message": "string",
+        "linkPage": "string",
+        "referenceId": "string | null",
+        "dedupeKey": "string",
+        "isRead": "boolean",
+        "createdAt": "iso-timestamp"
+      }
+    }
+  }
+}

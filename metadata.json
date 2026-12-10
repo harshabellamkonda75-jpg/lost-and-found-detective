@@ -1,0 +1,8 @@
+{
+  "name": "The Lost & Found Detective",
+  "description": "AI-powered campus and public-space lost and found platform with multimodal photo analysis, structured cross-report matching, confidential ownership verification, and administrator-approved recovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
